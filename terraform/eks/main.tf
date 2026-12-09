@@ -30,7 +30,7 @@ resource "aws_eks_node_group" "my_node_group" {
   cluster_name    = aws_eks_cluster.my_eks_cluster.name
   node_role_arn   = module.eks_node.eks_node_arn
   subnet_ids      = [data.terraform_remote_state.vpc.outputs.private_subnet1_id, data.terraform_remote_state.vpc.outputs.private_subnet2_id, data.terraform_remote_state.vpc.outputs.private_subnet3_id]
-  instance_types  = ["t3.medium"]
+  instance_types  = ["c7i-flex.large"]
   update_config {
     max_unavailable = 1
   }

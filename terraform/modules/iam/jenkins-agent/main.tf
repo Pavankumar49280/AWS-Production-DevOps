@@ -17,3 +17,8 @@ resource "aws_iam_instance_profile" "jenkins_agent_profile" {
   name = "jenkins-agent-profile"
   role = aws_iam_role.jenkins_agent_role.name
 }
+
+resource "aws_iam_role_policy_attachment" "ssm_managed_instance" {
+  role       = aws_iam_role.jenkins_agent_role.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}

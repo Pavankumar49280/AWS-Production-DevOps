@@ -4,7 +4,7 @@ set -e
 
 dnf update -y
 
-dnf install -y java-21-amazon-corretto 
+dnf install -y wget fontconfig java-21-amazon-corretto 
 
 
 wget -O /etc/yum.repos.d/jenkins.repo \
@@ -19,4 +19,5 @@ systemctl enable jenkins
 
 systemctl start jenkins
 
+systemctl is-enabled jenkins
 systemctl is-active jenkins
